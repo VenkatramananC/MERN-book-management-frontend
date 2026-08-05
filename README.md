@@ -1,17 +1,14 @@
+# Venkat Book Dashboard — MERN Stack
 
-# 📚 Book Management System — MERN Stack
+A modern full-stack MERN learning project demonstrating how to build a real-world SaaS-style application with authentication, CRUD operations, search, pagination, and a responsive dashboard.
 
-A modern **full-stack MERN learning project** demonstrating how to build a **real-world SaaS-style application** with authentication, CRUD operations, search, pagination, and a responsive dashboard.
-
-This frontend is built using **React + Vite** and communicates with a **secure JWT-based Node.js backend API**.
-
-The project simulates a **production-style SaaS dashboard application**.
+This frontend is built using React + Vite and communicates with a secure JWT-based Node.js backend API.
 
 ---
 
-# 🚀 Tech Stack
+## 🚀 Tech Stack
 
-## Frontend
+### Frontend
 - React 18
 - Vite
 - React Router DOM
@@ -19,7 +16,7 @@ The project simulates a **production-style SaaS dashboard application**.
 - Context API
 - Custom CSS
 
-## Backend (Separate Repository)
+### Backend (Separate Repository)
 - Node.js
 - Express.js
 - MongoDB
@@ -27,87 +24,67 @@ The project simulates a **production-style SaaS dashboard application**.
 
 ---
 
-# 🎯 Features
+## 🎯 Features
 
-## 🔐 Authentication
+### 🔐 Authentication
 - User Registration
 - User Login
 - JWT Authentication
 - Protected Routes
 - Automatic logout on token expiration
 
----
-
-## 📚 Book Management
+### 📚 Book Management
 - Create Book
 - Edit Book
 - Delete Book
 - View Books List
 
----
-
-## 🔎 Search
-- Search by **title**
-- Search by **author**
+### 🔎 Search
+- Search by title
+- Search by author
 - Live filtering
 
----
-
-## 📄 Pagination
+### 📄 Pagination
 - Backend-driven pagination
 - Page navigation
 - Dynamic page buttons
 
----
-
-## 🎯 UX Improvements
+### 🎯 UX Improvements
 - Loading spinner
 - Login progress bar
 - Success notifications
 - Error handling
 - Disabled buttons during loading
 
----
-
-## 🧭 Interactive Product Tour
-
+### 🧭 Interactive Product Tour
 First-time users see a guided tour explaining:
+1. Add Book
+2. Edit Book
+3. Delete Book
+4. Search Books
+5. Pagination
 
-1. Add Book  
-2. Edit Book  
-3. Delete Book  
-4. Search Books  
-5. Pagination  
+The tour runs only once using localStorage.
 
-The tour runs **only once using localStorage**.
-
----
-
-## 📱 Responsive UI
-
+### 📱 Responsive UI
 Fully responsive design supporting:
-
 - Mobile phones
 - Tablets
 - Laptops
 - Desktop monitors
 - Large screens / projectors
 
----
-
-## 🧑‍💻 Dashboard Layout
-
-A **SaaS-style dashboard UI** including:
-
+### 🧑‍💻 Dashboard Layout
+A SaaS-style dashboard UI including:
 - Sidebar navigation
 - Top navbar
 - Main content panel
 
 ---
 
-# 📂 Project Structure
+## 📂 Project Structure
 
-```
+```text
 client/
 │
 ├── src/
@@ -146,9 +123,7 @@ client/
 
 ---
 
-# 🧠 Architecture Overview
-
-## Pages
+## 🧠 Architecture Overview
 
 ### Home.jsx
 Landing page explaining:
@@ -179,9 +154,9 @@ Core application page implementing:
 
 ---
 
-# 🔐 Authentication Flow
+## 🔐 Authentication Flow
 
-```
+```text
 User logs in
       ↓
 Backend returns JWT
@@ -197,11 +172,11 @@ Expired token → auto logout
 
 ---
 
-# 🌐 Environment Variables
+## 🌐 Environment Variables
 
 Create `.env` in the project root:
 
-```
+```env
 VITE_API_BASE_URL=http://localhost:8800/api
 ```
 
@@ -209,43 +184,30 @@ VITE_API_BASE_URL=http://localhost:8800/api
 
 ---
 
-# ▶️ Run the Project
+## ▶️ Run the Project
 
 ### Install dependencies
-
-```
+```bash
 npm install
 ```
 
 ### Start development server
-
-```
+```bash
 npm run dev
 ```
 
 Expected output:
-
-```
+```text
 VITE ready
 Local: http://localhost:5173
 ```
 
 ---
 
-# 🌍 Live Deployment
+## 👨‍💻 Author
 
-## Frontend  
-https://mern-stack-client-app.vercel.app
-
-## Backend  
-https://nischalaremanda-mern-crud-app.onrender.com/
-
----
-
-# 👨‍💻 Author
-
-**Nischal Aremanda**  
-Full Stack Developer  
+**Venkatramanan**  
+Full Stack Developer
 
 Tech Interests:
 - React
@@ -256,12 +218,11 @@ Tech Interests:
 
 ---
 
-# ⭐ Project Goal
+## ⭐ Project Goal
 
-This project helps developers learn **real-world MERN development** by building a **complete full-stack application**, rather than following small isolated tutorials.
+This project helps developers learn real-world MERN development by building a complete full-stack application, rather than following small isolated tutorials.
 
 It demonstrates:
-
 - Authentication systems
 - Dashboard UI architecture
 - API integration
