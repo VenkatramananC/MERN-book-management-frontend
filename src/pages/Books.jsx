@@ -1,91 +1,25 @@
-/*
-=====================================================
-BOOKS PAGE
-=====================================================
-
-Features:
-
-✔ Fetch books
-✔ Create book
-✔ Edit book
-✔ Delete book
-✔ Search
-✔ Pagination
-✔ Loading spinner
-✔ Login success message
-✔ Product tour
-✔ Tour runs once using localStorage
-*/
-
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import api from "../api/axios";
 import "../styles/books.css";
 
 const Books = () => {
-
-  /* ==========================================
-  READ SUCCESS MESSAGE FROM LOGIN PAGE
-  ========================================== */
   const location = useLocation();
   const successMessage = location.state?.message;
 
   const [showMessage, setShowMessage] = useState(true);
-
-
-  /* ==========================================
-  PRODUCT TOUR STATE
-  ========================================== */
-
-  const [tourStep, setTourStep] = useState(() => {
-
-    const completed = localStorage.getItem("booksTourCompleted");
-
-    if (completed === "true") {
-      return 999;
-    }
-
-    return 0;
-  });
-
-  const tourSteps = [
-    "Add a new book using Title, Author and Year fields.",
-    "Click Edit to modify an existing book.",
-    "Click Delete to remove a book.",
-    "Use the search bar to filter books.",
-    "Use pagination to navigate between pages."
-  ];
-
-
-  /* ==========================================
-  BOOK DATA
-  ========================================== */
-
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
-
-
-  /* ==========================================
-  PAGINATION
-  ========================================== */
-
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const limit = 5;
-
-
-  /* ==========================================
-  SEARCH
-  ========================================== */
-
   const [search, setSearch] = useState("");
-
-
-  /* ==========================================
-  EDIT MODE STATE
-  ========================================== */
-
   const [editingId, setEditingId] = useState(null);
+  const [tourStep, setTourStep] = useState(() => {
+    const completed = localStorage.getItem("booksTourCompleted");
+    return completed === "true" ? 999 : 0;
+  });
+
+  const limit = 5;
 
   const [editData, setEditData] = useState({
     title: "",
@@ -93,47 +27,33 @@ const Books = () => {
     year: ""
   });
 
-
-  /* ==========================================
-  CREATE FORM STATE
-  ========================================== */
-
   const [formData, setFormData] = useState({
     title: "",
     author: "",
     year: ""
   });
 
-
-  /* ==========================================
-  AUTO HIDE LOGIN SUCCESS MESSAGE
-  ========================================== */
+  const tourSteps = [
+    "Add a new book using the Title, Author, and Year fields.",
+    "Click Edit to update a book.",
+    "Click Delete to remove a book.",
+    "Use the search bar to filter books by title or author.",
+    "Use pagination to move between pages."
+  ];
 
   useEffect(() => {
-
     if (successMessage) {
-
       const timer = setTimeout(() => {
         setShowMessage(false);
       }, 3000);
 
       return () => clearTimeout(timer);
-
     }
-
   }, [successMessage]);
 
-
-  /* ==========================================
-  FETCH BOOKS
-  ========================================== */
-
   const fetchBooks = async (pageNumber = 1) => {
-
     try {
-
       setLoading(true);
-
       const res = await api.get(
         `/books?page=${pageNumber}&limit=${limit}&search=${search}`
       );
@@ -141,148 +61,97 @@ const Books = () => {
       setBooks(res.data.data);
       setPage(res.data.page);
       setTotalPages(res.data.totalPages);
-
     } catch (err) {
-
       alert("Failed to load books");
-
     } finally {
-
       setLoading(false);
-
     }
-
   };
-
 
   useEffect(() => {
     fetchBooks(page);
   }, [page, search]);
 
-
-  /* ==========================================
-  CREATE BOOK
-  ========================================== */
-
   const handleCreate = async (e) => {
-
     e.preventDefault();
 
-    await api.post("/books", {
-      ...formData,
-      year: Number(formData.year)
-    });
+    try {
+      await api.post("/books", {
+        ...formData,
+        year: Number(formData.year)
+      });
 
-    setFormData({
-      title: "",
-      author: "",
-      year: ""
-    });
+      setFormData({
+        title: "",
+        author: "",
+        year: ""
+      });
 
-    setPage(1);
-    fetchBooks(1);
-
+      setPage(1);
+      fetchBooks(1);
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to create book");
+    }
   };
-
-
-  /* ==========================================
-  DELETE BOOK
-  ========================================== */
 
   const handleDelete = async (id) => {
-
     if (!window.confirm("Delete this book?")) return;
 
-    await api.delete(`/books/${id}`);
-
-    fetchBooks(page);
-
+    try {
+      await api.delete(`/books/${id}`);
+      fetchBooks(page);
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to delete book");
+    }
   };
 
-
-  /* ==========================================
-  START EDIT
-  ========================================== */
-
   const startEdit = (book) => {
-
     setEditingId(book._id);
-
     setEditData({
       title: book.title,
       author: book.author,
       year: book.year
     });
-
   };
-
-
-  /* ==========================================
-  CANCEL EDIT
-  ========================================== */
 
   const cancelEdit = () => {
     setEditingId(null);
   };
 
-
-  /* ==========================================
-  SAVE EDIT
-  ========================================== */
-
   const saveEdit = async (id) => {
+    try {
+      await api.put(`/books/${id}`, {
+        ...editData,
+        year: Number(editData.year)
+      });
 
-    await api.put(`/books/${id}`, {
-      ...editData,
-      year: Number(editData.year)
-    });
-
-    cancelEdit();
-    fetchBooks(page);
-
+      cancelEdit();
+      fetchBooks(page);
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to update book");
+    }
   };
 
-
-  /* ==========================================
-  LOADING SCREEN
-  ========================================== */
-
   if (loading) {
-
     return (
       <div className="books-loading">
         <div className="spinner-dark"></div>
         <p>Loading books...</p>
       </div>
     );
-
   }
 
-
-  /* ==========================================
-  MAIN UI
-  ========================================== */
-
   return (
-
     <div className="books-container">
+      <h2>Manage Books</h2>
 
-      <h2>Books</h2>
-
-
-      {/* PRODUCT TOUR */}
       {tourStep < tourSteps.length && (
-
         <div className="books-tour">
-
           <div className="tour-card">
-
             <h3>📘 Books Page Tour</h3>
-
             <p>{tourSteps[tourStep]}</p>
 
             <div className="tour-actions">
-
               {tourStep > 0 && (
                 <button
                   className="btn btn-cancel"
@@ -293,48 +162,33 @@ const Books = () => {
               )}
 
               {tourStep < tourSteps.length - 1 ? (
-
                 <button
                   className="btn btn-primary"
                   onClick={() => setTourStep(tourStep + 1)}
                 >
                   Next
                 </button>
-
               ) : (
-
                 <button
                   className="btn btn-save"
                   onClick={() => {
-
                     localStorage.setItem("booksTourCompleted", "true");
                     setTourStep(999);
-
                   }}
                 >
                   Finish
                 </button>
-
               )}
-
             </div>
-
           </div>
-
         </div>
-
       )}
 
-
-      {/* SUCCESS MESSAGE */}
       {successMessage && showMessage && (
         <p className="auth-success">{successMessage}</p>
       )}
 
-
-      {/* SEARCH */}
       <div className="search-container">
-
         <input
           className={`search-input ${tourStep === 3 ? "tour-highlight" : ""}`}
           placeholder="Search by title or author..."
@@ -344,16 +198,12 @@ const Books = () => {
             setPage(1);
           }}
         />
-
       </div>
 
-
-      {/* CREATE BOOK */}
       <form
         className={`add-book-form ${tourStep === 0 ? "tour-highlight" : ""}`}
         onSubmit={handleCreate}
       >
-
         <input
           placeholder="Title"
           value={formData.title}
@@ -382,104 +232,85 @@ const Books = () => {
           required
         />
 
-        <button className="btn btn-primary">
-          Add Book
-        </button>
-
+        <button className="btn btn-primary">Add Book</button>
       </form>
 
+      {books.length === 0 ? (
+        <p className="empty-state">No books found. Add your first book.</p>
+      ) : (
+        books.map((book) => (
+          <div key={book._id} className="book-row">
+            {editingId === book._id ? (
+              <>
+                <input
+                  value={editData.title}
+                  onChange={(e) =>
+                    setEditData({ ...editData, title: e.target.value })
+                  }
+                />
 
-      {/* BOOK LIST */}
-      {books.map((book) => (
+                <input
+                  value={editData.author}
+                  onChange={(e) =>
+                    setEditData({ ...editData, author: e.target.value })
+                  }
+                />
 
-        <div key={book._id} className="book-row">
+                <input
+                  value={editData.year}
+                  onChange={(e) =>
+                    setEditData({ ...editData, year: e.target.value })
+                  }
+                />
 
-          {editingId === book._id ? (
+                <button
+                  className="btn btn-save"
+                  onClick={() => saveEdit(book._id)}
+                >
+                  Save
+                </button>
 
-            <>
-              <input
-                value={editData.title}
-                onChange={(e) =>
-                  setEditData({ ...editData, title: e.target.value })
-                }
-              />
+                <button className="btn btn-cancel" onClick={cancelEdit}>
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <>
+                <div className="book-title">{book.title}</div>
+                <div className="book-meta">
+                  {book.author} ({book.year})
+                </div>
 
-              <input
-                value={editData.author}
-                onChange={(e) =>
-                  setEditData({ ...editData, author: e.target.value })
-                }
-              />
+                <button
+                  className={`btn btn-edit ${
+                    tourStep === 1 ? "tour-highlight" : ""
+                  }`}
+                  onClick={() => startEdit(book)}
+                >
+                  Edit
+                </button>
 
-              <input
-                value={editData.year}
-                onChange={(e) =>
-                  setEditData({ ...editData, year: e.target.value })
-                }
-              />
+                <button
+                  className={`btn btn-delete ${
+                    tourStep === 2 ? "tour-highlight" : ""
+                  }`}
+                  onClick={() => handleDelete(book._id)}
+                >
+                  Delete
+                </button>
+              </>
+            )}
+          </div>
+        ))
+      )}
 
-              <button
-                className="btn btn-save"
-                onClick={() => saveEdit(book._id)}
-              >
-                Save
-              </button>
-
-              <button
-                className="btn btn-cancel"
-                onClick={cancelEdit}
-              >
-                Cancel
-              </button>
-            </>
-
-          ) : (
-
-            <>
-              <div className="book-title">
-                {book.title}
-              </div>
-
-              <div className="book-meta">
-                {book.author} ({book.year})
-              </div>
-
-              <button
-                className={`btn btn-edit ${tourStep === 1 ? "tour-highlight" : ""}`}
-                onClick={() => startEdit(book)}
-              >
-                Edit
-              </button>
-
-              <button
-                className={`btn btn-delete ${tourStep === 2 ? "tour-highlight" : ""}`}
-                onClick={() => handleDelete(book._id)}
-              >
-                Delete
-              </button>
-            </>
-
-          )}
-
-        </div>
-
-      ))}
-
-
-      {/* PAGINATION */}
       {totalPages > 1 && (
-
         <div className={`pagination ${tourStep === 4 ? "tour-highlight" : ""}`}>
-
-          <button
-            disabled={page === 1}
-            onClick={() => setPage(page - 1)}
-          >
+          <button disabled={page === 1} onClick={() => setPage(page - 1)}>
             ◀ Prev
           </button>
 
           {[...Array(totalPages)].map((_, i) => (
-
             <button
               key={i}
               className={page === i + 1 ? "active" : ""}
@@ -487,7 +318,6 @@ const Books = () => {
             >
               {i + 1}
             </button>
-
           ))}
 
           <button
@@ -496,15 +326,10 @@ const Books = () => {
           >
             Next ▶
           </button>
-
         </div>
-
       )}
-
     </div>
-
   );
-
 };
 
 export default Books;
