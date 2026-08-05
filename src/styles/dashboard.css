@@ -1,254 +1,120 @@
-/*
-======================================================
-DASHBOARD LAYOUT STYLES
-======================================================
-
-File:
-src/styles/dashboard.css
-
-Used by:
-- App.jsx
-- Sidebar.jsx
-
-Purpose:
-- Create SaaS-style dashboard layout
-- Position Sidebar + Main Content
-- Provide responsive behavior
-*/
-
-
-/* --------------------------------------------------
-APP LAYOUT ROOT
--------------------------------------------------- */
-
-/*
-Main application layout wrapper
-
-Contains:
-Navbar
-Dashboard container
-*/
-
 .app-layout {
-
   display: flex;
-
   flex-direction: column;
-
   min-height: 100vh;
-
 }
-
-
-
-/* --------------------------------------------------
-DASHBOARD CONTAINER
--------------------------------------------------- */
-
-/*
-Contains sidebar + main content
-*/
 
 .dashboard-container {
-
   display: flex;
-
   flex: 1;
-
+  min-height: 0;
 }
-
-
-
-/* --------------------------------------------------
-SIDEBAR
--------------------------------------------------- */
-
-/*
-Left navigation panel
-*/
 
 .sidebar {
-
-  width: 220px;
-
-  background: #111827;
-
+  width: 240px;
+  background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
   color: white;
-
-  padding: 25px 20px;
-
+  padding: 24px 18px;
   display: flex;
-
   flex-direction: column;
-
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
 }
-
-
-
-/* Sidebar title */
 
 .sidebar-title {
-
   font-size: 18px;
-
-  font-weight: 600;
-
+  font-weight: 700;
   margin-bottom: 20px;
-
+  letter-spacing: -0.02em;
 }
-
-
-
-/* Sidebar navigation container */
 
 .sidebar-nav {
-
   display: flex;
-
   flex-direction: column;
-
   gap: 10px;
-
 }
-
-
-
-/* Sidebar links */
 
 .sidebar-link {
-
   text-decoration: none;
-
   color: #cbd5e1;
-
-  padding: 10px 12px;
-
-  border-radius: 6px;
-
+  padding: 12px 14px;
+  border-radius: 12px;
   font-size: 14px;
-
-  transition: background 0.2s ease;
-
+  font-weight: 500;
+  transition: 0.2s ease;
 }
-
-
-
-/* Hover effect */
 
 .sidebar-link:hover {
-
-  background: #1f2937;
-
+  background: rgba(255, 255, 255, 0.08);
   color: white;
-
 }
-
-
-
-/* Active navigation link */
 
 .sidebar-link.active {
-
-  background: #4f46e5;
-
+  background: #2f6fed;
   color: white;
-
+  box-shadow: 0 8px 18px rgba(47, 111, 237, 0.24);
 }
-
-
-
-/* --------------------------------------------------
-MAIN DASHBOARD CONTENT
--------------------------------------------------- */
-
-/*
-This area displays pages like:
-Home
-Books
-Future analytics
-*/
 
 .dashboard-content {
-
   flex: 1;
-
-  padding: 30px;
-
-  background: #f5f7fb;
-
+  padding: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(47, 111, 237, 0.06), transparent 25%),
+    #f5f7fb;
   overflow-x: hidden;
-
+  min-width: 0;
 }
-
-
-
-/* --------------------------------------------------
-RESPONSIVE DESIGN
--------------------------------------------------- */
-
-
-/* TABLETS */
 
 @media (max-width: 1024px) {
-
   .sidebar {
-
-    width: 200px;
-
+    width: 220px;
   }
 
+  .dashboard-content {
+    padding: 22px;
+  }
 }
 
-
-
-/* MOBILE */
-
 @media (max-width: 768px) {
-
   .dashboard-container {
-
     flex-direction: column;
-
   }
 
   .sidebar {
-
     width: 100%;
-
     flex-direction: row;
-
-    justify-content: space-around;
-
-    padding: 12px;
-
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
   }
 
   .sidebar-title {
-
     display: none;
-
   }
 
   .sidebar-nav {
-
     flex-direction: row;
-
-    gap: 15px;
-
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-end;
   }
 
+  .sidebar-link {
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
 }
 
-
-
-/* SMALL PHONES */
-
 @media (max-width: 480px) {
-
   .dashboard-content {
-
-    padding: 20px;
-
+    padding: 16px;
   }
 
+  .sidebar {
+    gap: 10px;
+  }
+
+  .sidebar-nav {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }

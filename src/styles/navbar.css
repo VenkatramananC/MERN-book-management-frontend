@@ -1,315 +1,288 @@
 /*
-  ======================================================
-  NAVBAR STYLES
-  ======================================================
-  This file styles the top navigation bar used across
-  the entire application.
+======================================================
+AUTHENTICATION PAGE STYLES
+======================================================
 
-  Used by:
-  - src/components/Navbar.jsx
+This file contains shared styles for:
 
-  Features:
-  - Desktop navigation layout
-  - Responsive hamburger menu
-  - Mobile dropdown menu
-  - Touch-friendly buttons
+- Login page
+- Register page
+
+Used by:
+
+- src/pages/Login.jsx
+- src/pages/Register.jsx
+
+Features:
+
+- Centered authentication layout
+- Clean card UI
+- Error / success messages
+- Loading spinner
+- Login progress bar
 */
 
 
 /* --------------------------------------------------
-   NAVBAR WRAPPER
+AUTH PAGE WRAPPER
 -------------------------------------------------- */
 
 /*
-  Main navbar container
-  Provides background and bottom divider
+Centers the authentication card
+vertically and horizontally
 */
-.navbar {
-  background: #ffffff;              /* White navbar */
-  border-bottom: 1px solid #e5e7eb; /* Subtle divider */
-  position: relative;               /* Needed for mobile menu positioning */
-}
 
+.auth-page {
 
-/* --------------------------------------------------
-   NAVBAR INNER CONTAINER
--------------------------------------------------- */
-
-/*
-  Controls navbar layout and width
-*/
-.navbar-container {
-
-  max-width: 1100px;      /* Prevent navbar from stretching too wide */
-
-  margin: 0 auto;         /* Center horizontally */
-
-  padding: 12px 24px;     /* Space around content */
-
-  display: flex;          /* Horizontal layout */
-
-  justify-content: space-between; /* Brand left, links right */
-
-  align-items: center;    /* Vertically center items */
-}
-
-
-/* --------------------------------------------------
-   BRAND / LOGO
--------------------------------------------------- */
-
-/*
-  Application title
-*/
-.navbar-brand {
-
-  font-size: 20px;
-
-  font-weight: 700;
-
-  color: #111827;
-
-  text-decoration: none;
-}
-
-
-/* --------------------------------------------------
-   NAVIGATION LINKS CONTAINER
--------------------------------------------------- */
-
-/*
-  Holds navigation links and buttons
-*/
-.navbar-links {
+  min-height: calc(100vh - 70px);
 
   display: flex;
 
   align-items: center;
 
-  gap: 14px;   /* Space between links */
+  justify-content: center;
+
+  background: #f5f7fb;
+
 }
 
 
 /* --------------------------------------------------
-   NAVIGATION LINKS
+AUTH CARD
 -------------------------------------------------- */
 
 /*
-  Standard navigation links (Home, Books)
+White card that holds login/register form
 */
-.nav-link {
 
-  color: #374151;
+.auth-card {
 
-  text-decoration: none;
+  width: 100%;
 
-  font-weight: 500;
-}
+  max-width: 400px;
 
+  background: #ffffff;
 
-/*
-  Hover state
-*/
-.nav-link:hover {
+  padding: 30px 35px;
 
-  color: #4f46e5;
+  border-radius: 12px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
 }
 
 
 /* --------------------------------------------------
-   BUTTON BASE STYLE
+PAGE TITLE
+-------------------------------------------------- */
+
+.auth-card h2 {
+
+  text-align: center;
+
+  margin-bottom: 20px;
+
+  font-size: 24px;
+
+  color: #222;
+
+}
+
+
+/* --------------------------------------------------
+FORM LAYOUT
 -------------------------------------------------- */
 
 /*
-  Shared button styling
+Stack form fields vertically
 */
-.btn {
 
-  padding: 8px 16px;
+.auth-card form {
 
-  border-radius: 6px;
-
-  font-size: 14px;
-
-  font-weight: 500;
-
-  cursor: pointer;
-
-  border: none;
-
-  transition: background 0.2s ease;
-}
-
-
-/* --------------------------------------------------
-   PRIMARY BUTTON
--------------------------------------------------- */
-
-.btn-primary {
-
-  background: #4f46e5;
-
-  color: white;
-}
-
-.btn-primary:hover {
-
-  background: #4338ca;
-}
-
-
-/* --------------------------------------------------
-   OUTLINE BUTTON
--------------------------------------------------- */
-
-.btn-outline {
-
-  background: transparent;
-
-  border: 1px solid #d1d5db;
-
-  color: #374151;
-}
-
-.btn-outline:hover {
-
-  background: #f3f4f6;
-}
-
-
-/* --------------------------------------------------
-   LOGOUT BUTTON
--------------------------------------------------- */
-
-.btn-logout {
-
-  background: #374151;
-
-  color: white;
-}
-
-.btn-logout:hover {
-
-  background: #1f2937;
-}
-
-
-/* ==================================================
-   HAMBURGER MENU (MOBILE)
-   ================================================== */
-
-/*
-  Hamburger icon container
-*/
-.hamburger {
-
-  display: none;        /* Hidden on desktop */
+  display: flex;
 
   flex-direction: column;
 
-  gap: 4px;
+  gap: 14px;
 
-  cursor: pointer;
+}
+
+
+/* --------------------------------------------------
+INPUT FIELDS
+-------------------------------------------------- */
+
+.auth-card input {
+
+  padding: 10px 12px;
+
+  border-radius: 6px;
+
+  border: 1px solid #d0d5dd;
+
+  font-size: 14px;
+
 }
 
 
 /*
-  Hamburger bars
+Input focus state
+Improves accessibility and UX
 */
-.hamburger span {
 
-  width: 24px;
+.auth-card input:focus {
 
-  height: 3px;
+  outline: none;
 
-  background: #111827;
+  border-color: #4f46e5;
 
-  display: block;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.15);
 
-  transition: all 0.3s ease;
+}
+
+
+/* --------------------------------------------------
+ERROR MESSAGE
+-------------------------------------------------- */
+
+.auth-error {
+
+  background: #fee2e2;
+
+  color: #b91c1c;
+
+  padding: 8px 10px;
+
+  border-radius: 6px;
+
+  font-size: 13px;
+
+  text-align: center;
+
+}
+
+
+/* --------------------------------------------------
+SUCCESS MESSAGE
+-------------------------------------------------- */
+
+.auth-success {
+
+  background: #dcfce7;
+
+  color: #166534;
+
+  padding: 8px 10px;
+
+  border-radius: 6px;
+
+  font-size: 13px;
+
+  text-align: center;
+
+}
+
+
+/* --------------------------------------------------
+BUTTON STYLING
+-------------------------------------------------- */
+
+.auth-card .btn {
+
+  width: 100%;
+
+  padding: 10px;
+
+  font-size: 14px;
+
+}
+
+
+/* --------------------------------------------------
+LOGIN PROGRESS BAR
+-------------------------------------------------- */
+
+/*
+Displayed while login request is processing
+*/
+
+.progress-bar-container {
+
+  width: 100%;
+
+  height: 4px;
+
+  background: #e5e7eb;
+
+  border-radius: 4px;
+
+  margin-bottom: 12px;
+
+  overflow: hidden;
+
 }
 
 
 /*
-  Optional animation when menu active
+Animated progress indicator
 */
-.hamburger.active span:nth-child(1) {
 
-  transform: rotate(45deg) translate(5px,5px);
-}
+.progress-bar {
 
-.hamburger.active span:nth-child(2) {
+  height: 100%;
 
-  opacity: 0;
-}
+  background: #4f46e5;
 
-.hamburger.active span:nth-child(3) {
+  transition: width 0.3s ease;
 
-  transform: rotate(-45deg) translate(5px,-5px);
 }
 
 
-/* ==================================================
-   MOBILE RESPONSIVE NAVIGATION
-   ================================================== */
+/* --------------------------------------------------
+LOADING SPINNER
+-------------------------------------------------- */
 
-@media (max-width: 768px) {
+/*
+Spinner shown inside login button
+*/
 
-  /*
-    Show hamburger icon
-  */
-  .hamburger {
+.spinner {
 
-    display: flex;
+  width: 14px;
+
+  height: 14px;
+
+  border: 2px solid white;
+
+  border-top: 2px solid transparent;
+
+  border-radius: 50%;
+
+  display: inline-block;
+
+  margin-right: 8px;
+
+  animation: spin 0.6s linear infinite;
+
+}
+
+
+/* --------------------------------------------------
+SPINNER ANIMATION
+-------------------------------------------------- */
+
+@keyframes spin {
+
+  from {
+
+    transform: rotate(0deg);
+
   }
 
+  to {
 
-  /*
-    Hide desktop navigation links
-  */
-  .navbar-links {
+    transform: rotate(360deg);
 
-    position: absolute;
-
-    top: 60px;
-
-    left: 0;
-
-    width: 100%;
-
-    background: #ffffff;
-
-    flex-direction: column;
-
-    align-items: center;
-
-    gap: 18px;
-
-    padding: 20px 0;
-
-    border-bottom: 1px solid #e5e7eb;
-
-    display: none;
-  }
-
-
-  /*
-    Show menu when active
-  */
-  .navbar-links.open {
-
-    display: flex;
-  }
-
-
-  /*
-    Increase tap area for mobile buttons
-  */
-  .btn {
-
-    min-height: 44px;
-
-    padding: 10px 18px;
   }
 
 }

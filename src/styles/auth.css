@@ -1,288 +1,127 @@
-/*
-======================================================
-AUTHENTICATION PAGE STYLES
-======================================================
-
-This file contains shared styles for:
-
-- Login page
-- Register page
-
-Used by:
-
-- src/pages/Login.jsx
-- src/pages/Register.jsx
-
-Features:
-
-- Centered authentication layout
-- Clean card UI
-- Error / success messages
-- Loading spinner
-- Login progress bar
-*/
-
-
-/* --------------------------------------------------
-AUTH PAGE WRAPPER
--------------------------------------------------- */
-
-/*
-Centers the authentication card
-vertically and horizontally
-*/
-
 .auth-page {
-
-  min-height: calc(100vh - 70px);
-
+  min-height: calc(100vh - 72px);
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
-  background: #f5f7fb;
-
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(47, 111, 237, 0.08), transparent 30%),
+    #f5f7fb;
 }
-
-
-/* --------------------------------------------------
-AUTH CARD
--------------------------------------------------- */
-
-/*
-White card that holds login/register form
-*/
 
 .auth-card {
-
   width: 100%;
-
-  max-width: 400px;
-
-  background: #ffffff;
-
-  padding: 30px 35px;
-
-  border-radius: 12px;
-
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 30px 32px;
+  border-radius: 22px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
 }
-
-
-/* --------------------------------------------------
-PAGE TITLE
--------------------------------------------------- */
 
 .auth-card h2 {
-
   text-align: center;
-
-  margin-bottom: 20px;
-
-  font-size: 24px;
-
-  color: #222;
-
+  margin: 0 0 20px;
+  font-size: 1.7rem;
+  color: #111827;
+  letter-spacing: -0.02em;
 }
-
-
-/* --------------------------------------------------
-FORM LAYOUT
--------------------------------------------------- */
-
-/*
-Stack form fields vertically
-*/
 
 .auth-card form {
-
-  display: flex;
-
-  flex-direction: column;
-
+  display: grid;
   gap: 14px;
-
 }
-
-
-/* --------------------------------------------------
-INPUT FIELDS
--------------------------------------------------- */
 
 .auth-card input {
-
-  padding: 10px 12px;
-
-  border-radius: 6px;
-
-  border: 1px solid #d0d5dd;
-
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  background: #fff;
   font-size: 14px;
-
+  outline: none;
+  transition: 0.2s ease;
 }
-
-
-/*
-Input focus state
-Improves accessibility and UX
-*/
 
 .auth-card input:focus {
-
-  outline: none;
-
-  border-color: #4f46e5;
-
-  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.15);
-
+  border-color: #2f6fed;
+  box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.1);
 }
-
-
-/* --------------------------------------------------
-ERROR MESSAGE
--------------------------------------------------- */
 
 .auth-error {
-
-  background: #fee2e2;
-
-  color: #b91c1c;
-
-  padding: 8px 10px;
-
-  border-radius: 6px;
-
+  background: #fff1f1;
+  color: #b42318;
+  padding: 10px 12px;
+  border-radius: 12px;
   font-size: 13px;
-
   text-align: center;
-
+  border: 1px solid #ffd0d0;
 }
-
-
-/* --------------------------------------------------
-SUCCESS MESSAGE
--------------------------------------------------- */
 
 .auth-success {
-
-  background: #dcfce7;
-
-  color: #166534;
-
-  padding: 8px 10px;
-
-  border-radius: 6px;
-
+  background: #eaf9ef;
+  color: #146c43;
+  padding: 10px 12px;
+  border-radius: 12px;
   font-size: 13px;
-
   text-align: center;
-
+  border: 1px solid #c8ecd3;
 }
-
-
-/* --------------------------------------------------
-BUTTON STYLING
--------------------------------------------------- */
 
 .auth-card .btn {
-
   width: 100%;
-
-  padding: 10px;
-
+  padding: 12px;
   font-size: 14px;
-
 }
-
-
-/* --------------------------------------------------
-LOGIN PROGRESS BAR
--------------------------------------------------- */
-
-/*
-Displayed while login request is processing
-*/
 
 .progress-bar-container {
-
   width: 100%;
-
-  height: 4px;
-
+  height: 5px;
   background: #e5e7eb;
-
-  border-radius: 4px;
-
-  margin-bottom: 12px;
-
+  border-radius: 999px;
+  margin-bottom: 14px;
   overflow: hidden;
-
 }
-
-
-/*
-Animated progress indicator
-*/
 
 .progress-bar {
-
   height: 100%;
-
-  background: #4f46e5;
-
-  transition: width 0.3s ease;
-
+  background: linear-gradient(90deg, #2f6fed, #5b8cff);
+  transition: width 0.25s ease;
 }
-
-
-/* --------------------------------------------------
-LOADING SPINNER
--------------------------------------------------- */
-
-/*
-Spinner shown inside login button
-*/
 
 .spinner {
-
   width: 14px;
-
   height: 14px;
-
-  border: 2px solid white;
-
-  border-top: 2px solid transparent;
-
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: white;
   border-radius: 50%;
-
   display: inline-block;
-
   margin-right: 8px;
-
-  animation: spin 0.6s linear infinite;
-
+  animation: spin 0.7s linear infinite;
 }
 
-
-/* --------------------------------------------------
-SPINNER ANIMATION
--------------------------------------------------- */
+.spinner-dark {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #dbe4f0;
+  border-top-color: #2f6fed;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
 
 @keyframes spin {
-
-  from {
-
-    transform: rotate(0deg);
-
-  }
-
   to {
-
     transform: rotate(360deg);
+  }
+}
 
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 22px 18px;
+    border-radius: 18px;
   }
 
+  .auth-card h2 {
+    font-size: 1.5rem;
+  }
 }
